@@ -55,7 +55,15 @@
   }
 
   // Меняем только карточку, чтобы не перезапускать анимацию у всех
-  function patchCard(id) {
+  function floater(btn, txt) {
+    var r = btn.getBoundingClientRect(), f = document.createElement('span');
+    f.className = 'fl'; f.textContent = txt;
+    f.style.left = (r.left + r.width / 2 - 12) + 'px'; f.style.top = (r.top - 4) + 'px';
+    document.body.appendChild(f);
+    setTimeout(function () { f.remove(); }, 750);
+  }
+
+  function patchCard(id, was) {
     var d = byId[id], n = qty[id] || 0;
     var card = document.querySelector('[data-card="' + id + '"]');
     if (!card) return;
@@ -66,27 +74,47 @@
       ? '<div class="step"><button type="button" data-a="dec" data-id="' + id + '" aria-label="Убрать ' + esc(d.name) + '">−</button><b class="bump">' + n + '</b><button type="button" data-a="inc" data-id="' + id + '" aria-label="Добавить ' + esc(d.name) + '">+</button></div>'
       : '<button type="button" class="add" data-a="inc" data-id="' + id + '">В заказ</button>';
     row.innerHTML = '<span class="price">' + fmt(d.price) + '</span>' + ctl;
+    if (n === 1 && !was) row.querySelector('.step').classList.add('pop');
+    if (n > was) { card.style.animation = 'none'; void card.offsetWidth; card.style.animation = 'flash .5s'; }
   }
 
   $('panel').addEventListener('click', function (e) {
     var b = e.target.closest('button[data-a]');
     if (!b) return;
     var id = b.dataset.id;
-    qty[id] = Math.max(0, (qty[id] || 0) + (b.dataset.a === 'inc' ? 1 : -1));
+    var was = qty[id] || 0;
+    qty[id] = Math.max(0, was + (b.dataset.a === 'inc' ? 1 : -1));
     if (!qty[id]) delete qty[id];
-    patchCard(id);
+    floater(b, b.dataset.a === 'inc' ? '+1' : '−1');
+    patchCard(id, was);
     update();
     var again = document.querySelector('[data-card="' + id + '"] .step button[data-a="' + b.dataset.a + '"]');
     if (again && document.activeElement === document.body) again.focus();
   });
 
+  var pill = document.createElement('span');
+  pill.className = 'pill';
+  document.querySelector('.tabs').insertBefore(pill, document.querySelector('.tab'));
+  function movePill() {
+    var t = document.querySelector('.tab.on');
+    if (!t) return;
+    pill.style.width = t.offsetWidth + 'px';
+    pill.style.transform = 'translateX(' + t.offsetLeft + 'px)';
+  }
+  window.addEventListener('resize', movePill);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(movePill);
+
   document.querySelectorAll('.tab').forEach(function (t) {
     t.addEventListener('click', function () {
+      if (tab === t.dataset.tab) return;
       tab = t.dataset.tab;
       document.querySelectorAll('.tab').forEach(function (x) {
         var on = x === t; x.classList.toggle('on', on); x.setAttribute('aria-selected', on);
       });
-      render();
+      movePill();
+      var g = $('panel');
+      g.classList.add('swap');
+      setTimeout(function () { render(); g.classList.remove('swap'); }, 150);
     });
   });
 
@@ -143,13 +171,27 @@
     return { text: L.join('\n'), items: items, total: total };
   }
 
+  function countTo(el, to) {
+    var from = el._v == null ? to : el._v; el._v = to;
+    cancelAnimationFrame(el._r);
+    if (from === to) { el.textContent = fmt(to); return; }
+    var t0 = performance.now(), dur = 380;
+    (function step(t) {
+      var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = fmt(Math.round(from + (to - from) * e));
+      if (k < 1) el._r = requestAnimationFrame(step);
+    })(t0);
+    el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
+  }
+
+  var wasOk = false;
   function update() {
     var m = message(), count = m.items.reduce(function (s, d) { return s + qty[d.id]; }, 0);
     $('lines').innerHTML = m.items.map(function (d) {
       return '<li><span>' + esc(d.name) + ' × ' + qty[d.id] + '</span><span>' + fmt(d.price * qty[d.id]) + '</span></li>';
     }).join('');
     $('empty').style.display = count ? 'none' : '';
-    $('total').textContent = fmt(m.total);
+    countTo($('total'), m.total);
     $('msg').textContent = m.text;
     var ok = count > 0, send = $('send');
     send.classList.toggle('off', !ok);
@@ -159,7 +201,9 @@
     else send.removeAttribute('href');
     $('bar').hidden = !ok;
     $('barCount').textContent = count + ' поз.';
-    $('barTotal').textContent = fmt(m.total);
+    countTo($('barTotal'), m.total);
+    if (ok && !wasOk) { send.classList.remove('ready'); void send.offsetWidth; send.classList.add('ready'); }
+    wasOk = ok;
   }
 
   $('barGo').addEventListener('click', function () {
@@ -177,4 +221,5 @@
 
   render();
   update();
+  movePill();
 })();
