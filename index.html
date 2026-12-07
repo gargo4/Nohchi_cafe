@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Национальная кухня Чечни — заказ</title>
+<meta name="theme-color" content="#04100a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="demo-tag" aria-label="Демо-версия">ДЕМО</div>
+
+<header class="hero">
+  <h1>Национальная кухня Чечни</h1>
+  <p class="hero-sub">Домашнее мясо, горячая выпечка, шашлык с мангала. Выберите блюда, заведение, столик и время: заказ уйдёт к нам в WhatsApp.</p>
+</header>
+
+<main class="wrap">
+  <nav class="tabs" role="tablist" aria-label="Разделы меню">
+    <button class="tab on" role="tab" id="tab-food" aria-selected="true" data-tab="food">Еда</button>
+    <button class="tab" role="tab" id="tab-drink" aria-selected="false" data-tab="drink">Напитки</button>
+  </nav>
+
+  <section id="panel" class="grid" role="tabpanel" aria-live="polite"></section>
+
+  <section class="block order" id="order">
+    <h2>Оформить заказ</h2>
+
+    <div class="field">
+      <span class="label">Заведение</span>
+      <div class="seg" id="place" role="radiogroup" aria-label="Заведение">
+        <button type="button" role="radio" class="on" aria-checked="true" data-v="1">Заведение 1</button>
+        <button type="button" role="radio" aria-checked="false" data-v="2">Заведение 2</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="label">Столик</span>
+      <div class="chips" id="table" role="radiogroup" aria-label="Столик"></div>
+    </div>
+
+    <div class="field">
+      <label class="label" for="time">Время</label>
+      <div class="timerow">
+        <input type="time" id="time" step="300">
+        <div class="quick" id="quick">
+          <button type="button" data-m="30">через 30 мин</button>
+          <button type="button" data-m="60">через 1 час</button>
+          <button type="button" data-m="120">через 2 часа</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label" for="name">Ваше имя</label>
+      <input type="text" id="name" placeholder="Как к вам обращаться" autocomplete="name" maxlength="60">
+    </div>
+
+    <div class="field">
+      <label class="label" for="note">Дополнительное сообщение</label>
+      <textarea id="note" rows="3" maxlength="400" placeholder="Например: без лука, детский стул, будем вчетвером"></textarea>
+    </div>
+
+    <div class="sum">
+      <span class="label">Ваш заказ</span>
+      <ul id="lines"></ul>
+      <p class="empty" id="empty">Пока ничего не выбрано. Добавьте блюда выше.</p>
+      <div class="total"><span>Итого</span><strong id="total">0 ₽</strong></div>
+    </div>
+
+    <details class="preview">
+      <summary>Посмотреть сообщение</summary>
+      <pre id="msg"></pre>
+    </details>
+
+    <a id="send" class="send off" target="_blank" rel="noopener" aria-disabled="true">Отправить в WhatsApp</a>
+    <p class="hint" id="hint">Добавьте хотя бы одно блюдо, чтобы отправить заказ.</p>
+  </section>
+
+  <footer class="foot">Демо-версия. Состав блюд, цены и названия заведений ориентировочные, уточняются с владельцем.</footer>
+</main>
+
+<div class="bar" id="bar" hidden>
+  <div class="bar-info"><span id="barCount">0 поз.</span><strong id="barTotal">0 ₽</strong></div>
+  <button type="button" id="barGo">Оформить</button>
+</div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
