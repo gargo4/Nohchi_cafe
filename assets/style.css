@@ -33,7 +33,7 @@ button{cursor:pointer}
 }
 @media(min-width:1120px){.hero{margin-top:16px;border-radius:28px}}
 .hero-img{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;
   animation:heroIn 1.6s var(--ease) both;
 }
 .hero::after{
@@ -177,7 +177,11 @@ input:focus,textarea:focus{border-color:var(--green-hi);box-shadow:0 0 0 3px var
 .send.off{opacity:.38;pointer-events:none}
 .hint{margin:10px 0 0;color:var(--muted);font-size:13.5px;text-align:center}
 .hint.ok{display:none}
-.foot{margin-top:26px;color:var(--muted);font-size:12.5px;text-align:center}
+.foot{margin-top:30px;color:var(--muted);font-size:12.5px;text-align:center}
+.foot p{margin:0}
+.credit{margin:34px auto 6px;padding-top:26px;border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:6px;user-select:none}
+.credit-by{font-size:11px;letter-spacing:.28em;text-transform:none;color:var(--muted);font-weight:400}
+.credit-name{font-size:22px;font-weight:700;letter-spacing:.42em;padding-left:.42em;color:var(--text);opacity:.85}
 
 /* ===== плашка внизу ===== */
 .bar{
