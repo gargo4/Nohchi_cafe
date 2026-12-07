@@ -75,7 +75,6 @@
       : '<button type="button" class="add" data-a="inc" data-id="' + id + '">В заказ</button>';
     row.innerHTML = '<span class="price">' + fmt(d.price) + '</span>' + ctl;
     if (n === 1 && !was) row.querySelector('.step').classList.add('pop');
-    if (n > was) { card.style.animation = 'none'; void card.offsetWidth; card.style.animation = 'flash .5s'; }
   }
 
   $('panel').addEventListener('click', function (e) {
@@ -202,7 +201,6 @@
     $('bar').hidden = !ok;
     $('barCount').textContent = count + ' поз.';
     countTo($('barTotal'), m.total);
-    if (ok && !wasOk) { send.classList.remove('ready'); void send.offsetWidth; send.classList.add('ready'); }
     wasOk = ok;
   }
 

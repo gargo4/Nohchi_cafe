@@ -85,7 +85,7 @@ button{cursor:pointer}
 .fl{position:fixed;z-index:40;pointer-events:none;font-weight:800;color:var(--green-hi);font-size:18px;
   text-shadow:0 2px 8px rgba(0,0,0,.8);animation:fl .7s ease-out forwards}
 .bar-info strong.bump,#total.bump{display:inline-block;animation:bump .3s}
-.send.ready{animation:ready .8s ease-out}
+
 
 .block{
   margin-top:34px;padding:24px;border:3px solid var(--green);border-radius:24px;background:var(--card);
@@ -158,9 +158,7 @@ input:focus,textarea:focus{border-color:var(--green-hi);outline:none}
 .bar button:hover{background:var(--green-hi)}
 
 @keyframes pop{from{transform:scale(.6);opacity:.2}to{transform:none;opacity:1}}
-@keyframes flash{0%{box-shadow:0 0 0 0 rgba(53,212,109,.7)}100%{box-shadow:0 0 0 16px rgba(53,212,109,0)}}
 @keyframes fl{to{transform:translateY(-36px);opacity:0}}
-@keyframes ready{0%{box-shadow:0 0 0 0 rgba(53,212,109,.8)}100%{box-shadow:0 0 0 18px rgba(53,212,109,0)}}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes bump{50%{transform:scale(1.35)}}
 
@@ -179,3 +177,16 @@ input:focus,textarea:focus{border-color:var(--green-hi);outline:none}
 }
 @media(max-width:380px){.grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* Кнопки: объёмный край и честное «прожатие» вместо волн */
+.tab:not(.on),.add,.seg button,.chips button,.quick button,.send,.bar button{
+  box-shadow:0 4px 0 var(--green-deep);
+  transition:transform .07s ease-out,box-shadow .07s ease-out,background .2s,border-color .2s;
+}
+.pill{box-shadow:0 4px 0 var(--green-deep)}
+.tab.on{transform:none}
+.tab:active,.add:active,.seg button:active,.chips button:active,.quick button:active,.send:active,.bar button:active{
+  transform:translateY(4px)!important;box-shadow:0 0 0 var(--green-deep)!important;
+}
+.step button:active{transform:translateY(2px)!important;background:var(--green-deep)!important}
+.send.off{box-shadow:none}
